@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Linux Escola — aprenda Linux resolvendo chamados</title>
+  <meta name="description" content="Terminal Linux simulado no navegador: arquivos, permissões, usuários, serviços, logs, cron e processos, com 12 desafios estilo chamado de suporte." />
+  <meta name="theme-color" content="#1b0b17" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="src/ui/style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="icon.svg" alt="" width="34" height="34" /><div><strong>Terminal Linux Escola</strong><small>aprenda Linux resolvendo chamados</small></div></div>
+    <nav class="actions">
+      <button class="btn primary" data-act="list">🎯 Desafios <span class="count" id="doneCount"></span></button>
+      <button class="btn" data-act="free">🧪 Modo livre</button>
+      <button class="btn ghost" data-act="cheat">📋 Colinha</button>
+      <button class="btn ghost" data-act="help">❔ Como usar</button>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <aside class="card mission" id="mission"></aside>
+    <section class="termwrap">
+      <div class="win">
+        <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span id="title">aluno@servidor: ~</span><span></span></div>
+        <div class="screen" id="screen" tabindex="-1">
+          <pre id="out" aria-live="polite"></pre>
+          <div class="line"><span id="prompt"></span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Comando" /></div>
+        </div>
+        <div class="nano" id="nano" hidden>
+          <div class="nano-head"><span>GNU nano 7.2</span><span id="nanoFile"></span><span id="nanoMod"></span></div>
+          <textarea id="nanoText" spellcheck="false" aria-label="Editor de texto"></textarea>
+          <div class="nano-msg" id="nanoMsg"></div>
+          <div class="nano-keys"><button data-nano="save"><b>^O</b> Gravar</button><button data-nano="exit"><b>^X</b> Sair</button><span>Ctrl+O grava · Ctrl+X sai</span></div>
+        </div>
+      </div>
+      <div class="quick" id="quick"></div>
+    </section>
+  </main>
+
+  <dialog id="listDlg" class="dlg"><header><h2>🎯 Desafios</h2><button class="x" data-close>✕</button></header><div id="list" class="mlist"></div></dialog>
+  <dialog id="cheatDlg" class="dlg"><header><h2>📋 Colinha de comandos</h2><button class="x" data-close>✕</button></header><div id="cheat" class="cheat"></div></dialog>
+  <dialog id="helpDlg" class="dlg"><header><h2>❔ Como usar</h2><button class="x" data-close>✕</button></header>
+    <div class="help">
+      <p>Você está logado como <b>aluno</b> num servidor Ubuntu simulado. Digite comandos como num terminal de verdade: o que você faz muda o servidor (arquivos, usuários, serviços...).</p>
+      <p><kbd>Tab</kbd> completa comandos e caminhos · <kbd>↑</kbd> <kbd>↓</kbd> navegam no histórico · <kbd>Ctrl</kbd>+<kbd>L</kbd> limpa a tela · <kbd>Ctrl</kbd>+<kbd>C</kbd> cancela a linha.</p>
+      <p>Para editar arquivos use <code>nano arquivo</code> (ou <code>sudo nano</code> para arquivos do sistema). No editor: <kbd>Ctrl</kbd>+<kbd>O</kbd> grava e <kbd>Ctrl</kbd>+<kbd>X</kbd> sai.</p>
+      <p>Comandos de administrador pedem <code>sudo</code> na frente (o aluno está no grupo sudo; aqui não pede senha).</p>
+      <p>Cada desafio confere sozinho quando você cumpre os objetivos. Seu progresso fica salvo neste navegador.</p>
+    </div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>

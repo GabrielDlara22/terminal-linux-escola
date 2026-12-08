@@ -1,0 +1,11 @@
+{
+  "name": "terminal-linux-escola",
+  "version": "1.0.0",
+  "description": "Terminal Linux simulado no navegador para aprender na prática: arquivos, permissões, usuários, serviços, logs, cron e processos, com desafios estilo chamado. Zero dependências.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "start": "node scripts/serve.js", "test": "node --test" },
+  "engines": { "node": ">=18" },
+  "keywords": ["linux", "bash", "terminal", "simulador", "ensino", "sysadmin", "ti"]
+}
